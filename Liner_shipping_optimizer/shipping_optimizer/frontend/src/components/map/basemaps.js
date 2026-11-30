@@ -11,8 +11,9 @@
  */
 import { feature, mesh } from 'topojson-client';
 import countries110 from 'world-atlas/countries-110m.json';
+import { buildBasemapGeometry } from './basemapGeometry.js';
 
-const LAND = feature(countries110, countries110.objects.countries);
+const { land: LAND, coast: COAST } = buildBasemapGeometry(feature(countries110, countries110.objects.countries));
 const BORDERS = mesh(countries110, countries110.objects.countries, (a, b) => a !== b);
 
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
@@ -52,6 +53,7 @@ const SKY = {
 export function buildStyle(key = 'vector', projection = 'mercator') {
   const sources = {
     land: { type: 'geojson', data: LAND, attribution: 'Natural Earth' },
+    coast: { type: 'geojson', data: COAST },
     borders: { type: 'geojson', data: BORDERS },
   };
   const layers = [{ id: 'sea', type: 'background', paint: { 'background-color': '#030a14' } }];
@@ -61,7 +63,7 @@ export function buildStyle(key = 'vector', projection = 'mercator') {
     sources[`img-${k}`] = { type: 'raster', tiles: [bm.tiles], tileSize: 256, maxzoom: 8, attribution: bm.attribution };
     layers.push({ id: `img-${k}`, type: 'raster', source: `img-${k}`, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.92, 'raster-fade-duration': 0 } });
   });
-  layers.push({ id: 'coast', type: 'line', source: 'land', paint: { 'line-color': '#21405e', 'line-width': 0.6 } });
+  layers.push({ id: 'coast', type: 'line', source: 'coast', paint: { 'line-color': '#21405e', 'line-width': 0.6 } });
   layers.push({ id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': '#1a3550', 'line-width': 0.4 } });
   const style = { version: 8, projection: { type: projection }, sky: SKY, sources, layers };
   style.layers.forEach((l) => { if (l.id.startsWith('img-')) l.layout.visibility = l.id === `img-${key}` ? 'visible' : 'none'; });

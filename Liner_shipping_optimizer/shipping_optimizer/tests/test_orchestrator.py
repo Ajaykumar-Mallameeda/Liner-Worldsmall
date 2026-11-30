@@ -2705,7 +2705,11 @@ def section_network_ledger_validation(result: Dict, problem: "Problem") -> Dict[
                     "adding 10M TEU to a flow is flagged (demand / capacity)", f"kinds={sorted(kinds)}")
     over = _copy.deepcopy(plan)
     if over["services"]:
-        over["services"][0]["frequency_per_week"] = int(over["services"][0]["frequency_per_week"]) + 1000
+        # at least +1000/week, and always enough to need more vessels than the class owns
+        # (a short loop of a large class can absorb +1000/week: World-500 has 723 Panamax_2400)
+        qty = {c.vessel_class: c.quantity for c in problem.fleet.classes}.get(over["services"][0]["vessel_class"], 0)
+        over["services"][0]["frequency_per_week"] = (int(over["services"][0]["frequency_per_week"])
+                                                     + max(1000, 7 * (int(qty) + 1)))
         o_rc = _recompute_network(over, problem, assumptions)
         assert_true(any(v["type"] == "fleet_exceeded" for v in o_rc["violations"]),
                     "+1000 departures/week on one service is flagged as fleet_exceeded")

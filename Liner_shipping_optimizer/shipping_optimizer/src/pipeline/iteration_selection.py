@@ -674,7 +674,7 @@ class IterationSelector:
             act.model = rec.model
             act.role = rec.role or "iteration_selector"
             act.attempts = 1
-            if rec.status == "ok" and rec.error_type.value == "none":
+            if rec.status in ("ok", "cache_hit") and rec.error_type.value == "none":
                 act.successes = 1
             else:
                 act.failures = 1
@@ -687,7 +687,7 @@ class IterationSelector:
             elif et == "auth":              act.error_auth = 1
             elif et == "invalid_model":     act.error_invalid_model = 1
             elif et == "invalid_json":      act.error_invalid_json = 1
-            else:                           act.error_unknown = 1
+            elif et != "none":              act.error_unknown = 1
             act.latency_sec = round(rec.latency_ms / 1000.0, 4)
         act.decision_source = "llm" if (not fallback_used and method == "llm_multi_objective") else "rule-based"
         act.ai_generated = act.decision_source == "llm"

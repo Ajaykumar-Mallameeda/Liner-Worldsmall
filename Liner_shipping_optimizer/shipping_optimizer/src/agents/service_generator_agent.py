@@ -600,7 +600,7 @@ class ServiceGeneratorAgent(BaseAgent):
             act.model = rec.model
             act.role = rec.role or "service_generator"
             act.attempts = 1
-            if rec.status == "ok" and rec.error_type.value == "none":
+            if rec.status in ("ok", "cache_hit") and rec.error_type.value == "none":
                 act.successes = 1
             else:
                 act.failures = 1
@@ -613,7 +613,7 @@ class ServiceGeneratorAgent(BaseAgent):
             elif et == "auth":              act.error_auth = 1
             elif et == "invalid_model":     act.error_invalid_model = 1
             elif et == "invalid_json":      act.error_invalid_json = 1
-            else:                           act.error_unknown = 1
+            elif et != "none":              act.error_unknown = 1
             act.latency_sec = round(rec.latency_ms / 1000.0, 4)
         is_default = (
             archetype_params.get("direct_ratio") == 0.60

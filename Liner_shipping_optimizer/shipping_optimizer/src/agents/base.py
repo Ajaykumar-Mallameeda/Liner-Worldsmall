@@ -53,7 +53,12 @@ class BaseAgent(ABC):
         else:
             enhanced_user_message = user_message
 
-        skip_evaluator = has_json_instruction
+        # The evaluator scores the "Strategy: / Reason N:" format (it looks for
+        # those words). Other prompts (analysis, explanations, free text) never
+        # contain them, so scoring them would swap valid replies for the
+        # strategy stub below. Those callers validate their own format.
+        asks_for_strategy_format = "Strategy:" in user_message
+        skip_evaluator = has_json_instruction or not asks_for_strategy_format
 
         for attempt in range(2):
             try:

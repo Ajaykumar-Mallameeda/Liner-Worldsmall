@@ -1,32 +1,40 @@
-# LLM
+# Liner shipping optimizer — Python dependencies
+# Tested with Python 3.11 (the numpy/scipy pins below do not support 3.13+).
+#   py -3.11 -m venv venv
+#   venv\Scripts\python -m pip install -r requirements.txt
+
+# --- LLM (Groq / OpenRouter / Google, all via the OpenAI-compatible client) ---
 openai==1.40.6
 # openai 1.40.6 passes `proxies=` to httpx.Client; httpx removed that kwarg in
 # 0.28, so every provider raises TypeError at client construction and silently
 # falls back to the rule-based path. Keep httpx on the last release that
-# accepts `proxies`.
+# accepts `proxies`. (httpx is also what FastAPI's TestClient uses.)
 httpx<0.28
+python-dotenv==1.0.0
 
-# Optimization
+# --- Optimization / numerics ---
 numpy==1.26.3
 scipy==1.12.0
 pulp==2.7.0
-
-# Machine Learning (for clustering)
+pandas==2.2.3
 scikit-learn==1.4.2
 
-# Reinforcement Learning
-torch==2.1.0
-gymnasium==0.29.1
-
-# API
+# --- API / dashboard backend ---
 fastapi==0.109.0
-uvicorn==0.27.0
+uvicorn[standard]==0.27.0   # [standard] brings the websockets support used by /ws routes
 pydantic==2.5.3
-
-# Utilities
-python-dotenv==1.0.0
-structlog==24.1.0
 websockets>=12.0
 
-# Testing
+# --- Maritime geodata (backend/searoutes.py, backend/data/build_eca_zones.py) ---
+searoute
+shapely>=2.0,<2.1
+
+# --- Utilities ---
+structlog==24.1.0
+reportlab>=4.0              # scripts/generate_architecture_diagram_pdf.py
+
+# --- Testing ---
 pytest==7.4.4
+
+# Not installed: torch / gymnasium were listed before but no code imports them.
+# Add them back only if you bring back the reinforcement-learning experiments.

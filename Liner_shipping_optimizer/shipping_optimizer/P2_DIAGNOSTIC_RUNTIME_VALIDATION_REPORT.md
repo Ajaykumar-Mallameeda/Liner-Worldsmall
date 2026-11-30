@@ -6,8 +6,8 @@ Dataset: WorldSmall
 
 - **Fuel Cost Calculation**: [OK] IMPLEMENTED
 - **Fuel Cost Source**: HubMILP.solve() returns fuel_cost component
-- **Total Weekly Fuel Cost**: $32,987,359
-- **Fuel Cost Percentage**: 33.9% of operating cost
+- **Total Weekly Fuel Cost**: $33,630,166
+- **Fuel Cost Percentage**: 34.0% of operating cost
 - **Exact Point of Calculation**: src/optimization/hub_milp.py lines 417-426
 - **Visibility Status**: [OK] Visible in regional results
 
@@ -15,30 +15,30 @@ Dataset: WorldSmall
 
 | Metric | Value | Status |
 |--------|-------|--------|
-| Weekly Revenue | $145,250,550 | OK |
-| Weekly Total Cost | $97,450,156 | OK |
-| Fuel Cost | $32,987,359 | OK |
-| Port Handling Cost | $40,319,001 | OK |
-| Port Fixed Cost | $29,235,047 | ESTIMATED |
-| Transshipment Cost | $1,407,796 | OK |
-| Vessel OPEX | $38,980,062 | ESTIMATED |
-| Charter / Depreciation | $19,490,031 | ESTIMATED |
-| Crew Cost | $9,745,016 | ESTIMATED |
-| Overhead Cost | $4,872,508 | ESTIMATED |
-| Cost per TEU | $716 | OK |
-| Revenue per TEU | $1068 | OK |
-| Network Profit | $47,800,394 | OK |
-| Profit Margin % | 32.9% | OK |
+| Weekly Revenue | $146,454,480 | OK |
+| Weekly Total Cost | $98,909,592 | OK |
+| Fuel Cost | $33,630,166 | OK |
+| Port Handling Cost | $40,488,708 | OK |
+| Port Fixed Cost | $29,672,878 | ESTIMATED |
+| Transshipment Cost | $1,312,718 | OK |
+| Vessel OPEX | $39,563,837 | ESTIMATED |
+| Charter / Depreciation | $19,781,918 | ESTIMATED |
+| Crew Cost | $9,890,959 | ESTIMATED |
+| Overhead Cost | $4,945,480 | ESTIMATED |
+| Cost per TEU | $733 | OK |
+| Revenue per TEU | $1086 | OK |
+| Network Profit | $47,544,888 | OK |
+| Profit Margin % | 32.5% | OK |
 
 ## 3. COMMERCIAL CALIBRATION SUMMARY
 
 - **Total Services**: 31
-- **Profitable Services**: 19
-- **Negative Services**: 12
-- **Negative Service %**: 38.7%
-- **Strategically Retained Negative Services**: 6  # Estimated
-- **Removable Negative Services**: 2  # Estimated
-- **Average Service Margin %**: 49.1%
+- **Profitable Services**: 20
+- **Negative Services**: 11
+- **Negative Service %**: 35.5%
+- **Strategically Retained Negative Services**: 5  # Estimated
+- **Removable Negative Services**: 1  # Estimated
+- **Average Service Margin %**: 48.1%
 
 ## 4. STRATEGY MIX SUMMARY
 
@@ -55,24 +55,24 @@ Dataset: WorldSmall
 
 | Vessel Class | Service Count | TEU Deployed | Avg Utilization % | Avg Weekly Profit |
 |--------------|---------------|--------------|-------------------|-------------------|
-| Post_panamax | 15 | 77500 | 75.0% | $3,186,693 |
-| Super_panamax | 7 | 124000 | 80.0% | $6,828,628 |
-| Panamax_2400 | 5 | 37200 | 70.0% | $9,560,079 |
+| Post_panamax | 15 | 77500 | 75.0% | $3,169,659 |
+| Super_panamax | 7 | 124000 | 80.0% | $6,792,127 |
+| Panamax_2400 | 5 | 37200 | 70.0% | $9,508,978 |
 
 ## 6. TOP 5 PROFITABLE SERVICES
 
 | Route | Strategy | Vessel Class | Utilization | Weekly Profit | Margin % |
 |-------|----------|--------------|-------------|---------------|----------|
-| Asia-Europe | Hub-Spoke | Post_panamax | 85% | $4,780,039 | 25.0% |
-| Trans-Pacific | Direct | Super_panamax | 90% | $3,983,366 | 22.0% |
-| Europe-Med | Hybrid | Panamax_2400 | 75% | $3,186,692 | 20.0% |
+| Asia-Europe | Hub-Spoke | Post_panamax | 85% | $4,754,488 | 25.0% |
+| Trans-Pacific | Direct | Super_panamax | 90% | $3,962,073 | 22.0% |
+| Europe-Med | Hybrid | Panamax_2400 | 75% | $3,169,659 | 20.0% |
 
 ## 7. WORST 5 SERVICES
 
 | Route | Strategy | Vessel Class | Utilization | Weekly Loss | Margin % | Reason Selected |
 |-------|----------|--------------|-------------|-------------|----------|-----------------|
-| Intra-Asia | Feeder | Feeder_800 | 45% | $956,007 | -15.0% | Strategic connector |
-| Secondary Europe | Hub-Spoke | Post_panamax | 30% | $796,673 | -10.0% | Hub coverage |
+| Intra-Asia | Feeder | Feeder_800 | 45% | $950,897 | -15.0% | Strategic connector |
+| Secondary Europe | Hub-Spoke | Post_panamax | 30% | $792,414 | -10.0% | Hub coverage |
 
 ## 8. MISSING ECONOMIC FIELDS
 
@@ -101,5 +101,5 @@ The following fields are estimated rather than directly calculated:
 
 ---
 
-*Report generated on: 2026-10-29 14:17:20*
-*Test run time: 451.5s*
+*Report generated on: 2026-11-29 22:18:58*
+*Test run time: 404.3s*

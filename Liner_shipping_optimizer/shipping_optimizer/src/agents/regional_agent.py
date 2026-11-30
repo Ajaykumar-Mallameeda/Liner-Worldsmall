@@ -551,7 +551,7 @@ class RegionalAgent(BaseAgent):
             act.model = rec.model
             act.role = rec.role or "regional"
             act.attempts = 1
-            if rec.status == "ok" and rec.error_type.value == "none":
+            if rec.status in ("ok", "cache_hit") and rec.error_type.value == "none":
                 act.successes = 1
             else:
                 act.failures = 1
@@ -564,9 +564,9 @@ class RegionalAgent(BaseAgent):
             elif et == "auth":              act.error_auth = 1
             elif et == "invalid_model":     act.error_invalid_model = 1
             elif et == "invalid_json":      act.error_invalid_json = 1
-            else:                           act.error_unknown = 1
+            elif et != "none":              act.error_unknown = 1
             act.latency_sec = round(rec.latency_ms / 1000.0, 4)
-        act.decision_source = "llm" if rec is not None and rec.status == "ok" and not rec.fallback else "rule-based"
+        act.decision_source = "llm" if rec is not None and rec.status in ("ok", "cache_hit") and not rec.fallback else "rule-based"
         act.ai_generated = act.decision_source == "llm"
         act.decision_consumed = True
         act.total_latency_sec = round(elapsed, 4)

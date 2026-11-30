@@ -133,15 +133,15 @@ Total dead AI output fields: 0
 
 | Metric | Value |
 |--------|-------|
-| Weekly Profit | $47,800,394 |
-| Annual Profit | $2,485,620,496 |
-| Demand Coverage | 49.2% |
+| Weekly Profit | $47,544,888 |
+| Annual Profit | $2,472,334,167 |
+| Demand Coverage | 48.8% |
 | Total Services | 31 |
 | Profit Margin | 0.0% |
 
-  - Asia: $43,146,272/wk, 58.1% coverage, 24 services
-  - Europe: $3,370,309/wk, 25.6% coverage, 1 services
-  - Americas: $1,283,813/wk, 47.1% coverage, 6 services
+  - Asia: $38,511,869/wk, 59.5% coverage, 21 services
+  - Europe: $6,275,191/wk, 32.2% coverage, 3 services
+  - Americas: $2,757,828/wk, 39.1% coverage, 7 services
 
 ---
 
