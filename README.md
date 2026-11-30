@@ -223,9 +223,8 @@ Further reading: [architecture](Liner_shipping_optimizer/shipping_optimizer/docs
 [data dictionary](Liner_shipping_optimizer/shipping_optimizer/docs/DATA_DICTIONARY.md).
 
 ## Authors
-
-- **Nandeeshwar Vaddi**
 - **Ajaykumar Mallameeda** ([@Ajaykumar-Mallameeda](https://github.com/Ajaykumar-Mallameeda))
+- **Nandeeshwar Vaddi**
 
 ## License
 
